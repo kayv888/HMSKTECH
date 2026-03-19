@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 610 377" width="610" height="377">
+  <defs>
+    <!-- Golden ratio: φ = 1.618 -->
+    <!-- Fibonacci sequence: 1,1,2,3,5,8,13,21,34,55,89,144,233,377 -->
+    <!-- Canvas: 610 x 377 (Fibonacci 377 x 610 ≈ golden rectangle) -->
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D0618;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A0D2E;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5D060;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#C9972A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F5D060;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7B2FBE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A1080;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="tealGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00C9B1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F5D060;stop-opacity:1" />
+    </linearGradient>
+
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#F5D060;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#C9972A;stop-opacity:0" />
+    </radialGradient>
+
+    <radialGradient id="glowPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#7B2FBE;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#4A1080;stop-opacity:0" />
+    </radialGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="textGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="610" height="377" rx="16" ry="16"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="610" height="377" rx="16" ry="16" fill="url(#bgGrad)"/>
+
+  <!-- ============================================================
+       FIBONACCI SPIRAL MARK
+       Centered at (188, 188) — a 377x377 square sub-region
+       Fibonacci squares: 144, 89, 55, 34, 21, 13, 8, 5, 3, 2, 1, 1
+       ============================================================ -->
+
+  <!-- Outer glow halo -->
+  <circle cx="168" cy="188" r="144" fill="url(#glowPurple)" opacity="0.6"/>
+  <circle cx="168" cy="188" r="89" fill="url(#glowGold)" opacity="0.4"/>
+
+  <!-- Fibonacci spiral circles (nested golden rectangles mapped to arcs) -->
+  <!-- r=144: outermost ring -->
+  <circle cx="168" cy="188" r="144"
+          fill="none" stroke="#7B2FBE" stroke-width="1" opacity="0.25"/>
+
+  <!-- r=89 -->
+  <circle cx="168" cy="188" r="89"
+          fill="none" stroke="#C9972A" stroke-width="1" opacity="0.3"/>
+
+  <!-- r=55 -->
+  <circle cx="168" cy="188" r="55"
+          fill="none" stroke="#7B2FBE" stroke-width="1" opacity="0.4"/>
+
+  <!-- r=34 -->
+  <circle cx="168" cy="188" r="34"
+          fill="none" stroke="#C9972A" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- r=21 -->
+  <circle cx="168" cy="188" r="21"
+          fill="none" stroke="#7B2FBE" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- r=13 -->
+  <circle cx="168" cy="188" r="13"
+          fill="none" stroke="#C9972A" stroke-width="2" opacity="0.7"/>
+
+  <!-- r=8 -->
+  <circle cx="168" cy="188" r="8"
+          fill="none" stroke="#7B2FBE" stroke-width="2" opacity="0.8"/>
+
+  <!-- r=5 core dot -->
+  <circle cx="168" cy="188" r="5"
+          fill="#C9972A" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- Fibonacci Spiral Arc Path (approximated with quarter-circle arcs) -->
+  <!-- Each arc sweeps through a golden rectangle quadrant -->
+  <!-- Starting from center outward in counter-clockwise Fibonacci spiral -->
+
+  <!-- Arc 1: r=1, top-left quadrant from center -->
+  <path d="M 169,188 A 1,1 0 0 1 168,187" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 2: r=2 -->
+  <path d="M 168,187 A 2,2 0 0 0 166,188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 3: r=3 -->
+  <path d="M 166,188 A 3,3 0 0 1 168,191" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 4: r=5 -->
+  <path d="M 168,191 A 5,5 0 0 0 173,188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 5: r=8 -->
+  <path d="M 173,188 A 8,8 0 0 1 168,180" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 6: r=13 -->
+  <path d="M 168,180 A 13,13 0 0 0 155,188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 7: r=21 -->
+  <path d="M 155,188 A 21,21 0 0 1 168,209" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 8: r=34 -->
+  <path d="M 168,209 A 34,34 0 0 0 202,188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 9: r=55 -->
+  <path d="M 202,188 A 55,55 0 0 1 168,133" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Arc 10: r=89 -->
+  <path d="M 168,133 A 89,89 0 0 0 79,188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.85"/>
+
+  <!-- Arc 11: r=144 -->
+  <path d="M 79,188 A 144,144 0 0 1 168,332" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.75"/>
+
+  <!-- Decorative cross-hairs at golden ratio intersections -->
+  <!-- Horizontal line through center -->
+  <line x1="24" y1="188" x2="312" y2="188"
+        stroke="#C9972A" stroke-width="0.5" opacity="0.2" stroke-dasharray="3,8"/>
+  <!-- Vertical line through center -->
+  <line x1="168" y1="44" x2="168" y2="332"
+        stroke="#C9972A" stroke-width="0.5" opacity="0.2" stroke-dasharray="3,8"/>
+
+  <!-- Golden ratio tick marks on circles -->
+  <!-- At 0°, 90°, 180°, 270° on r=89 -->
+  <line x1="257" y1="188" x2="265" y2="188" stroke="#C9972A" stroke-width="2" opacity="0.6"/>
+  <line x1="79"  y1="188" x2="71"  y2="188" stroke="#C9972A" stroke-width="2" opacity="0.6"/>
+  <line x1="168" y1="99"  x2="168" y2="91"  stroke="#C9972A" stroke-width="2" opacity="0.6"/>
+  <line x1="168" y1="277" x2="168" y2="285" stroke="#C9972A" stroke-width="2" opacity="0.6"/>
+
+  <!-- ============================================================
+       LOGO TEXT BLOCK — right of mark
+       Positioned using golden ratio: mark occupies ~50% width
+       Text starts at x=310, occupies remainder
+       ============================================================ -->
+
+  <!-- Vertical golden divider line -->
+  <line x1="305" y1="100" x2="305" y2="277"
+        stroke="url(#goldGrad)" stroke-width="1" opacity="0.4"/>
+
+  <!-- HMSK — main wordmark -->
+  <!-- Font size 89 (Fibonacci), letter-spacing generous for luxury feel -->
+  <text x="323" y="210"
+        font-family="'Helvetica Neue', 'Arial', sans-serif"
+        font-size="89"
+        font-weight="900"
+        letter-spacing="-2"
+        fill="url(#goldGrad)"
+        filter="url(#textGlow)">HMSK</text>
+
+  <!-- Tech — secondary wordmark -->
+  <!-- Positioned φ ratio below HMSK baseline: 89/1.618 ≈ 55 units down -->
+  <!-- x offset aligns with H of HMSK -->
+  <text x="323" y="254"
+        font-family="'Helvetica Neue', 'Arial', sans-serif"
+        font-size="34"
+        font-weight="300"
+        letter-spacing="21"
+        fill="#E0E0E0"
+        opacity="0.85">TECH</text>
+
+  <!-- Horizontal rule between HMSK and TECH -->
+  <!-- Width = 233 (Fibonacci), starting at x=323 -->
+  <line x1="323" y1="220" x2="556" y2="220"
+        stroke="url(#goldGrad)" stroke-width="1" opacity="0.5"/>
+
+  <!-- Tagline -->
+  <!-- Font size 13 (Fibonacci), positioned φ below TECH -->
+  <text x="325" y="289"
+        font-family="'Helvetica Neue', 'Arial', sans-serif"
+        font-size="13"
+        font-weight="300"
+        letter-spacing="4"
+        fill="#C9972A"
+        opacity="0.9">THE ARCHITECT OF AWE</text>
+
+  <!-- Decorative small Fibonacci dots along tagline baseline -->
+  <circle cx="323" cy="300" r="2" fill="#C9972A" opacity="0.5"/>
+  <circle cx="327" cy="300" r="1" fill="#C9972A" opacity="0.4"/>
+  <circle cx="330" cy="300" r="0.5" fill="#C9972A" opacity="0.3"/>
+
+  <!-- Corner accent marks (golden ratio corner brackets) -->
+  <!-- Top-left -->
+  <path d="M 16,16 L 16,45 M 16,16 L 45,16"
+        stroke="url(#goldGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- Top-right -->
+  <path d="M 594,16 L 594,45 M 594,16 L 565,16"
+        stroke="url(#goldGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- Bottom-left -->
+  <path d="M 16,361 L 16,332 M 16,361 L 45,361"
+        stroke="url(#goldGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- Bottom-right -->
+  <path d="M 594,361 L 594,332 M 594,361 L 565,361"
+        stroke="url(#goldGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+  <!-- Fibonacci grid dot-matrix subtle background texture -->
+  <!-- Row at y=89 (Fibonacci) -->
+  <line x1="16" y1="89" x2="594" y2="89"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Row at y=144 -->
+  <line x1="16" y1="144" x2="594" y2="144"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Row at y=233 -->
+  <line x1="16" y1="233" x2="594" y2="233"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Row at y=288 (377-89) -->
+  <line x1="16" y1="288" x2="594" y2="288"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Col at x=89 -->
+  <line x1="89" y1="16" x2="89" y2="361"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Col at x=233 -->
+  <line x1="233" y1="16" x2="233" y2="361"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Col at x=377 -->
+  <line x1="377" y1="16" x2="377" y2="361"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+  <!-- Col at x=521 (377+144) -->
+  <line x1="521" y1="16" x2="521" y2="361"
+        stroke="#7B2FBE" stroke-width="0.5" opacity="0.08" stroke-dasharray="1,13"/>
+
+</svg>
